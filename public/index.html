@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de salas</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="page-title">Agenda de salas</h1>
+    <p class="muted">Escolha a sala e o horário da reunião.</p>
+
+    <form id="booking-form" class="card">
+      <label class="field">Sala
+        <select name="room_id" id="room" required></select>
+      </label>
+      <label class="field">Assunto
+        <input name="title" required placeholder="Planejamento da semana">
+      </label>
+      <label class="field">Seu nome
+        <input name="owner" required placeholder="ana">
+      </label>
+      <label class="field">Início
+        <input name="starts_at" type="datetime-local" required>
+      </label>
+      <label class="field">Fim
+        <input name="ends_at" type="datetime-local" required>
+      </label>
+      <button type="submit" class="btn btn-primary" id="book">Reservar</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+
+    <section class="card">
+      <h2 class="section-title">Próximas reservas</h2>
+      <ul id="bookings" class="list"></ul>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

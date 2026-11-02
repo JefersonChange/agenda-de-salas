@@ -1,0 +1,15 @@
+{
+  "name": "agenda-de-salas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agenda de salas de reunião: uma API e uma tela simples.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.ts\"",
+    "e2e": "node --disable-warning=ExperimentalWarning --test \"e2e/**/*.e2e.ts\""
+  }
+}

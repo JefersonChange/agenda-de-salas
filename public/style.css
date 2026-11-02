@@ -1,0 +1,32 @@
+/* Agenda de salas: the only stylesheet. Classes: page, page-title, section-title, card,
+   field, btn, btn-primary, btn-secondary, list, muted, message, message-ok, message-error. */
+:root {
+  --ink: #1f2933;
+  --muted: #616e7c;
+  --paper: #ffffff;
+  --canvas: #f5f7fa;
+  --primary: #2563eb;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --error: #b91c1c;
+  --radius: 8px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--canvas); }
+.page { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+.page-title { font-size: 1.75rem; margin: 0 0 4px; }
+.section-title { font-size: 1.125rem; margin: 0 0 12px; }
+.card { background: var(--paper); border-radius: var(--radius); padding: 16px; margin-top: 16px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.field { display: block; margin-bottom: 12px; font-weight: 600; }
+.field input, .field select { display: block; width: 100%; margin-top: 4px; padding: 8px;
+  font: inherit; border: 1px solid #cbd2d9; border-radius: var(--radius); }
+.btn { font: inherit; font-weight: 600; padding: 8px 16px; border: 0; border-radius: var(--radius);
+  cursor: pointer; }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.list { margin: 0; padding-left: 20px; }
+.muted { color: var(--muted); }
+.message { min-height: 1.5em; margin: 12px 0 0; }
+.message-ok { color: var(--ok); }
+.message-error { color: var(--error); }

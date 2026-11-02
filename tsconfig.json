@@ -1,0 +1,14 @@
+{
+  "//": "Node 22 runs the .ts files directly (type stripping); this file is for editors only.",
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src", "test", "e2e"]
+}
