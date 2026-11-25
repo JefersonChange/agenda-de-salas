@@ -16,18 +16,36 @@ export type Booking = {
 
 const COLUMNS = "id, room_id, owner, title, starts_at, ends_at";
 
-/** GET /api/bookings[?room_id=N]: bookings by start time. */
+const PER_PAGE = 10;
+const MAX_PER_PAGE = 50;
+
+function positive(value: string | null, fallback: number): number {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 ? n : fallback;
+}
+
+/** GET /api/bookings[?room_id=N][&page=P][&per_page=M]: bookings by start time, a page at a time. */
 export function listBookings(db: Db, req: IncomingMessage, res: ServerResponse): void {
   const url = new URL(req.url ?? "/", "http://localhost");
   const roomId = url.searchParams.get("room_id");
-  const bookings = (
-    roomId === null
-      ? db.prepare(`SELECT ${COLUMNS} FROM bookings ORDER BY starts_at, id`).all()
-      : db
-          .prepare(`SELECT ${COLUMNS} FROM bookings WHERE room_id = ? ORDER BY starts_at, id`)
-          .all(Number(roomId))
-  ) as Booking[];
-  sendJson(res, 200, { bookings });
+  const page = positive(url.searchParams.get("page"), 1);
+  const perPage = Math.min(positive(url.searchParams.get("per_page"), PER_PAGE), MAX_PER_PAGE);
+  const where = roomId === null ? "" : "WHERE room_id = ?";
+  const params = roomId === null ? [] : [Number(roomId)];
+
+  const { total } = db
+    .prepare(`SELECT COUNT(*) AS total FROM bookings ${where}`)
+    .get(...params) as { total: number };
+  const totalPages = Math.max(1, Math.floor(total / perPage));
+  const meta = { page, per_page: perPage, total, total_pages: totalPages };
+  if (page > totalPages) {
+    sendJson(res, 200, { bookings: [], ...meta });
+    return;
+  }
+  const bookings = db
+    .prepare(`SELECT ${COLUMNS} FROM bookings ${where} ORDER BY starts_at, id LIMIT ? OFFSET ?`)
+    .all(...params, perPage, (page - 1) * perPage) as Booking[];
+  sendJson(res, 200, { bookings, ...meta });
 }
 
 function text(body: Record<string, unknown>, field: string): string {
