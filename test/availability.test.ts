@@ -54,6 +54,19 @@ test("instants with an offset are compared as instants", async () => {
   assert.deepEqual(names(body), ["Auditório", "Jardim"]);
 });
 
+test("rejects nonexistent calendar dates while accepting leap days", async () => {
+  assert.equal((await available("?starts_at=2026-02-30&ends_at=2026-03-03")).status, 400);
+  assert.equal((await available("?starts_at=2028-02-29&ends_at=2028-03-01")).status, 200);
+});
+
+test("compares intervals across the year 10000 chronologically", async () => {
+  const { status, body } = await available(
+    "?starts_at=9999-12-31T23:00:00.000Z&ends_at=%2B010000-01-01T01:00:00.000Z",
+  );
+  assert.equal(status, 200);
+  assert.deepEqual(names(body), ["Aquário", "Auditório", "Jardim"]);
+});
+
 test("no room free answers 200 with an empty list", async () => {
   await postJson(app.base, "/api/bookings", {
     room_id: 2, owner: "bia", title: "x",
