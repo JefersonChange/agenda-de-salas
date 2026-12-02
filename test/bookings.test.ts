@@ -106,7 +106,7 @@ test("back-to-back bookings in the same room are accepted", async () => {
 });
 
 test("the same interval in another room is accepted", async () => {
-  const day = { starts_at: "2026-12-05T13:00:00.000Z", ends_at: "2026-12-05T14:00:00.000Z" };
+  const day = { starts_at: "2026-12-04T13:00:00.000Z", ends_at: "2026-12-04T14:00:00.000Z" };
   const a = await postJson(app.base, "/api/bookings", { ...base, ...day, room_id: 1 });
   const b = await postJson(app.base, "/api/bookings", { ...base, ...day, room_id: 2 });
   assert.equal(a.status, 201);
